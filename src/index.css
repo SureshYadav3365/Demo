@@ -1,53 +1,120 @@
-.main{
-   margin-top: -40px;
-}
-
 .navbar-custom {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 40px;
-  background: #eee;
+  padding: 15px 30px;
+  background: #111;
+  color: #fff;
+  position: relative;
 }
 
-.nav-left a {
-  margin-right: 20px;
-  text-decoration: none;
-  color: #000;
-  font-weight: 500;
-}
-
-
-.nav-logo {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+/* LOGO */
+.nav-logo h2 {
+  font-weight: bold;
 }
 
 .nav-logo span {
-  color: orange;
+  color: #ff4d6d;
 }
 
+/* MENU */
+.nav-left {
+  display: flex;
+  gap: 25px;
+}
 
-.nav-right svg {
-  margin-left: 20px;
+.nav-left a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* RIGHT SIDE */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* ICON */
+.icon {
   font-size: 18px;
   cursor: pointer;
-}
-
-.product-card {
-  border: none;
   transition: 0.3s;
 }
 
-.product-card:hover {
-  transform: translateY(-5px);
+.icon:hover {
+  color: #ff4d6d;
 }
 
-.product-card img {
-  height: 250px;
-  object-fit: cover;
+/* CART */
+.cart-icon {
+  position: relative;
 }
+
+.cart-count {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 10px;
+  padding: 2px 5px;
+  border-radius: 50%;
+}
+
+/* MENU BUTTON */
+.menu-btn {
+  display: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-left {
+    position: absolute;
+    top: 65px;
+    left: -100%;
+    width: 100%;
+    background: #111;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    transition: 0.3s;
+  }
+
+  .nav-left.active {
+    left: 0;
+  }
+
+  .nav-left a {
+    padding: 10px 0;
+  }
+
+  .icon {
+    font-size: 16px;
+  }
+}
+
+
+.nav-left {
+  display: flex;
+  gap: 25px;
+  z-index: 1000;   /* 🔥 important */
+}
+
+.navbar-custom {
+  position: relative;
+  z-index: 1001;
+}
+
+
+
 
 
 * {
